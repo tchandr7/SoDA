@@ -1,0 +1,29 @@
+import FastAPI
+from pydantic import BaseModel
+from typing import List, Optional
+
+# Initialize FastAPI
+app = FastAPI(
+    title = "Leetcode to Production",
+    description = "A demo microservice that exposes LeetCode problems as APIs",
+    version = "1.0.0"
+)
+
+class TwoSumRequest(BaseModel):
+    result: Optional[List[int]]
+    
+
+
+@app.post("/two_sum", response_model=TwoSumRequest)
+
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        seen = {}
+
+        for i, num in enumerate(nums):
+            complement = target - num
+            if complement in seen:
+                return [seen[complement], i]
+            seen[num] = i
+
+        return {"error": "No two sum solution found"} 
